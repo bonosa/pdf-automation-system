@@ -69,81 +69,92 @@ class PDFAutomationDemo:
         print("✓ Created: Form3_Declaration.pdf")
     
     def create_form1(self):
-        """Create Application Form"""
+        """Create Application Form - asks for business info"""
         pdf_path = self.forms_dir / "Form1_Application.pdf"
         c = canvas.Canvas(str(pdf_path), pagesize=letter)
         
         c.setFont("Helvetica-Bold", 16)
         c.drawString(50, 750, "APPLICATION FORM")
         
+        c.setFont("Helvetica-Bold", 11)
+        c.drawString(50, 720, "Section 1: Business Information")
+        
         c.setFont("Helvetica", 10)
-        c.drawString(50, 700, "Business Name: _________________________________")
-        c.drawString(50, 670, "Owner Name: _________________________________")
-        c.drawString(50, 640, "Address: _________________________________")
-        c.drawString(50, 610, "Phone: _________________________________")
-        c.drawString(50, 580, "Email: _________________________________")
+        c.drawString(50, 690, "Business Name: _________________________________")
+        c.drawString(50, 660, "Business Address: _________________________________")
+        c.drawString(50, 630, "City, State, ZIP: _________________________________")
+        c.drawString(50, 600, "Phone Number: _________________________________")
         
         c.save()
     
     def create_form2(self):
-        """Create License Form"""
+        """Create License Form - asks for owner/manager info"""
         pdf_path = self.forms_dir / "Form2_License.pdf"
         c = canvas.Canvas(str(pdf_path), pagesize=letter)
         
         c.setFont("Helvetica-Bold", 16)
         c.drawString(50, 750, "LICENSE APPLICATION")
         
+        c.setFont("Helvetica-Bold", 11)
+        c.drawString(50, 720, "Section 1: Owner/Manager Information")
+        
         c.setFont("Helvetica", 10)
-        c.drawString(50, 700, "Company: _________________________________")
-        c.drawString(50, 670, "License Type: _________________________________")
-        c.drawString(50, 640, "Principal Contact: _________________________________")
-        c.drawString(50, 610, "Phone Number: _________________________________")
+        c.drawString(50, 690, "Owner Name: _________________________________")
+        c.drawString(50, 660, "Owner Address: _________________________________")
+        c.drawString(50, 630, "Email Address: _________________________________")
+        c.drawString(50, 600, "License Type: _________________________________")
         
         c.save()
     
     def create_form3(self):
-        """Create Declaration Form"""
+        """Create Declaration Form - asks for contact/email info"""
         pdf_path = self.forms_dir / "Form3_Declaration.pdf"
         c = canvas.Canvas(str(pdf_path), pagesize=letter)
         
         c.setFont("Helvetica-Bold", 16)
         c.drawString(50, 750, "DECLARATION FORM")
         
+        c.setFont("Helvetica-Bold", 11)
+        c.drawString(50, 720, "Section 1: Contact Information")
+        
         c.setFont("Helvetica", 10)
-        c.drawString(50, 700, "Organization: _________________________________")
-        c.drawString(50, 670, "Contact Person: _________________________________")
-        c.drawString(50, 640, "Business Address: _________________________________")
-        c.drawString(50, 610, "Contact Phone: _________________________________")
+        c.drawString(50, 690, "Primary Contact Name: _________________________________")
+        c.drawString(50, 660, "Contact Email: _________________________________")
+        c.drawString(50, 630, "Business Phone: _________________________________")
+        c.drawString(50, 600, "Company Name: _________________________________")
         
         c.save()
     
     def fill_pdfs_with_data(self, data):
-        """Simulate filling PDFs with data"""
+        """Simulate filling PDFs with data - shows intelligent mapping"""
         print("\n" + "="*60)
-        print("FILLING PDFs WITH DATA")
+        print("INTELLIGENT FIELD MAPPING & FILLING")
         print("="*60)
         
+        # This is the KEY CONCEPT - same data goes to DIFFERENT field names in different PDFs
         mapping = {
             'Form1_Application.pdf': {
                 'Business Name': data.get('business_name', ''),
-                'Owner Name': data.get('owner_name', ''),
-                'Address': data.get('address', ''),
-                'Phone': data.get('phone', ''),
-                'Email': data.get('email', '')
-            },
-            'Form2_License.pdf': {
-                'Company': data.get('business_name', ''),
-                'License Type': data.get('license_type', ''),
-                'Principal Contact': data.get('owner_name', ''),
+                'Business Address': data.get('address', ''),
+                'City, State, ZIP': data.get('city_state_zip', 'Not provided'),
                 'Phone Number': data.get('phone', '')
             },
+            'Form2_License.pdf': {
+                'Owner Name': data.get('owner_name', ''),
+                'Owner Address': data.get('owner_address', ''),
+                'Email Address': data.get('email', ''),
+                'License Type': data.get('license_type', '')
+            },
             'Form3_Declaration.pdf': {
-                'Organization': data.get('business_name', ''),
-                'Contact Person': data.get('owner_name', ''),
-                'Business Address': data.get('address', ''),
-                'Contact Phone': data.get('phone', '')
+                'Primary Contact Name': data.get('owner_name', ''),
+                'Contact Email': data.get('email', ''),
+                'Business Phone': data.get('phone', ''),
+                'Company Name': data.get('business_name', '')
             }
         }
+        
+        print("\nFIELD MAPPING DEMONSTRATION:")
+        print("Notice: Same data (owner_name, business_name) goes to different fields\n")
         
         for form_name, fields in mapping.items():
             input_path = self.forms_dir / form_name
@@ -152,7 +163,12 @@ class PDFAutomationDemo:
             # Since reportlab PDFs don't have AcroForm fields,
             # we create a summary showing what would be filled
             self.create_filled_pdf(form_name, fields, output_path)
-            print(f"✓ Filled: {form_name} → {output_path.name}")
+            print(f"✓ Filled: {form_name}")
+            for field_name, value in fields.items():
+                if value:
+                    print(f"    → {field_name}: {value}")
+                else:
+                    print(f"    → {field_name}: [empty]")
     
     def create_filled_pdf(self, form_name, fields, output_path):
         """Create a demonstration of filled PDF"""
