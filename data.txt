@@ -1,0 +1,16 @@
+# SAMPLE CLIENT DATA
+# Edit this file with your information
+# Format: field_name=value
+
+# Business Information
+business_name=TechVision Solutions Inc.
+owner_name=Sarah Chen
+address=456 Innovation Drive, Suite 200
+phone=(415) 555-0123
+email=compliance@techvision.com
+license_type=Professional Services License
+
+# Optional fields (comment out if not needed)
+# years_in_business=5
+# num_employees=25
+# business_type=Technology
